@@ -1,0 +1,33 @@
+{
+  "name": "smart-placement-scheduler-api",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "import-data": "node scripts/importCsv.js",
+    "validate-data": "python scripts/validate_dataset.py",
+    "test": "node test/run.js unit",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/engines/e1Dbms.js && node --check src/engines/e2Dsa.js && node --check src/engines/e3Os.js && node --check src/engines/e4Web.js && node --check scripts/importCsv.js",
+    "setup-demo": "node scripts/setupDemoAccounts.js",
+    "test:integration": "node test/run.js integration"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

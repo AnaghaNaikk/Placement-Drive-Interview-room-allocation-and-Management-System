@@ -1,0 +1,57 @@
+/* Additions for the role-based UI (loaded after style.css). */
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;padding:9px 14px;font:inherit;font-weight:600;color:var(--ink-soft);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--accent-strong);border-bottom-color:var(--accent)}
+.tab em{font-style:normal;background:var(--surface-blue);color:var(--accent-strong);border-radius:99px;padding:1px 8px;margin-left:7px;font-size:.75rem}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;color:var(--ink-soft);font-size:.9rem}
+.pager>div{display:flex;align-items:center;gap:6px}.pager-page{padding:0 6px}.pager-note{color:var(--muted);font-size:.85rem;padding:8px 4px}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.empty-state{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 16px;color:var(--muted);text-align:center}
+.empty-state b{color:var(--ink)}.empty-state p{max-width:380px;margin:0}
+.filters{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}.filters .searchbar{flex:1;min-width:220px;margin:0}
+.confirm-text{line-height:1.55;color:var(--ink-soft);margin:4px 0 18px}
+.modal.wide{max-width:720px;width:calc(100vw - 32px)}.modal{max-height:calc(100vh - 40px);overflow:auto}
+.field-hint{color:var(--muted);font-weight:400;font-size:.78rem}
+.form-error{grid-column:1/-1;color:var(--red);font-size:.88rem;margin:0}
+.form-grid .conflict-box,.form-grid .modal-actions{grid-column:1/-1}
+.conflict-box{border:1px solid #f0c9ce;background:#fff6f7;border-radius:var(--radius-md);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.conflict-box b{display:flex;gap:8px;align-items:center;color:var(--red)}.conflict-box ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.chip{border:1px solid var(--line-strong);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}.chip:hover{border-color:var(--accent);color:var(--accent-strong)}
+.cascade-offer{display:flex;gap:10px;background:var(--surface-blue);border-radius:var(--radius-sm);padding:12px;color:var(--accent-strong)}.cascade-offer p{margin:2px 0 8px;color:var(--ink-soft);font-size:.88rem}
+.cascade-list{display:flex;flex-direction:column;gap:16px}
+.cascade-card{border:1px solid var(--line);border-radius:var(--radius-md);padding:16px;background:var(--surface)}
+.cascade-card header{display:flex;gap:12px;align-items:center}.cascade-card header small{display:block;color:var(--muted)}
+.cascade-why{margin:14px 0 6px;color:var(--ink-soft)}
+.move-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.move-list li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-soft);border-radius:var(--radius-sm);padding:10px 12px;flex-wrap:wrap}
+.move-list small,td small{display:block;color:var(--muted)}.move-rooms{display:flex;gap:8px;align-items:center;font-weight:700}.move-rooms .to{color:var(--green)}
+.cascade-card footer{display:flex;gap:10px;flex-wrap:wrap}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.slot{background:#fff1dd;color:#9a5d0c;border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:600}.free{color:var(--green)}
+.inline-select{border:1px solid var(--line-strong);border-radius:8px;padding:5px 8px;font:inherit;background:#fff}
+.overview-pills{display:flex;flex-wrap:wrap;gap:12px}.overview-pills span{background:var(--surface-blue);border-radius:99px;padding:8px 16px;color:var(--ink-soft)}.overview-pills b{color:var(--ink)}
+.pw-wrap{display:flex;align-items:center;gap:4px}.pw-wrap input{flex:1}.login-help{text-align:center;color:var(--muted);font-size:.85rem;margin:12px 0 0}
+.note-list .mini-record{margin-bottom:8px}.profile-card{max-width:520px}
+.menu-btn,.scrim{display:none}
+.connection.checking{opacity:.7}
+@media (max-width:900px){
+  .menu-btn{display:inline-flex}
+  .sidebar{position:fixed;inset:0 auto 0 0;z-index:40;transform:translateX(-100%);transition:transform .2s;width:272px}
+  .sidebar.open{transform:none}.scrim{display:block;position:fixed;inset:0;background:rgba(10,20,40,.45);z-index:30}
+  .shell{display:block}.main{margin-left:0!important;width:100%}
+  .topbar{gap:10px}
+}
+@media print{.sidebar,.topbar .connection,.no-print,.btn,.menu-btn,.row-actions{display:none!important}.main{margin:0!important}}
+
+/* Cascade proposals: multi-action review */
+.kind{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--surface);border:1px solid var(--line)}
+.kind-room_changed,.kind-room_reassigned{color:#2457c5}.kind-time_shifted{color:#9a5b00}.kind-capacity_adjusted{color:#6a3fc2}.kind-booking_cancelled{color:#b42318}
+.tag-legacy{font-size:.68rem;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:1px 7px;margin-left:4px}
+.move-main{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}.move-top{margin-bottom:3px}
+.time-change{display:inline-flex;gap:4px;align-items:center;font-weight:600;font-size:.82rem;color:var(--muted)}
+.move-rooms.bad{color:#b42318}
+.move-list li.has-issue{outline:1px solid #f0b4ac;background:#fff6f4}
+.issue-note,.ok-note{display:flex;gap:7px;align-items:flex-start;font-size:.82rem;margin:6px 0;padding:7px 10px;border-radius:var(--radius-sm)}
+.issue-note{background:#fdecea;color:#912018}.ok-note{background:#e8f6ee;color:#14663a}
+.move-edit{display:flex;gap:10px;flex-wrap:wrap}.move-edit label{display:flex;flex-direction:column;font-size:.74rem;font-weight:600;gap:3px;color:var(--muted)}
+.move-edit select,.move-edit input{padding:7px 9px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:inherit;font:inherit}
