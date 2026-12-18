@@ -151,4 +151,4 @@ $env:RUN_DB_TESTS=1; $env:DB_NAME='placement_scheduler_test'; npm run test:integ
 * **Manual UI testing:** Frontend workflows across all four role dashboards are validated manually (no automated Playwright/Selenium E2E suite).
 * **Scale:** Concurrency testing validates single-college placement cell contention (12 simultaneous requests) rather than large-scale distributed load.
 * **Notifications & exports:** Notifications are in-app only (no email/SMS), and PDF exports use the browser's print-to-PDF dialog.
-* **Planned upgrade:** Replacing linear interval scanning in `e2Dsa.js` with an **Augmented Interval Tree** for larger datasets, plus final responsive UI polish across desktop, tablet, and mobile viewports.
+* **Planned next step:** Final responsive UI polish across desktop, tablet, and mobile viewports.
